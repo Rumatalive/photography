@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Client Gallery</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#0d0f10;color:#eee;padding:24px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .card{background:#0b0d0e;border-radius:10px;padding:10px}
+    .thumb{width:100%;height:150px;object-fit:cover;border-radius:8px}
+    .actions{display:flex;gap:8px;margin-top:8px}
+    a.btn{background:#1ecad3;color:#000;padding:8px 10px;border-radius:8px;text-decoration:none}
+  </style>
+</head>
+<body>
+  <h1 id="title">Client Gallery</h1>
+  <div id="info" style="color:#9aa; margin-bottom:12px"></div>
+  <div id="grid" class="grid"></div>
+  <div style="margin-top:18px"><button id="downloadAll" class="btn">Download All</button></div>
+
+  <script>
+    function qs(name){const params = new URLSearchParams(window.location.search); return params.get(name);}
+    const token = qs('token');
+    const clients = JSON.parse(localStorage.getItem('dm_clients')||'[]');
+    const media = JSON.parse(localStorage.getItem('dm_media')||'[]');
+    const client = clients.find(c=>c && c.token === token);
+    const title = document.getElementById('title');
+    const info = document.getElementById('info');
+    const grid = document.getElementById('grid');
+    if (!client){ title.textContent='Invalid link'; info.textContent='This client link is not valid or has expired.'; }
+    else{
+      title.textContent = client.name + "'s Gallery";
+      info.textContent = client.email || '';
+      const items = media.filter(m=> client.mediaIds && client.mediaIds.indexOf(m.id)!==-1 );
+      if (!items.length){ grid.innerHTML = '<div style="color:#9aa">No media assigned.</div>'; }
+      items.forEach(m=>{
+        const d = document.createElement('div'); d.className='card';
+        d.innerHTML = `<div style=\"height:150px;overflow:hidden;border-radius:8px;\">${m.type==='video'?`<video class='thumb' src='${m.dataUrl}' controls preload='metadata'></video>`:`<img class='thumb' src='${m.thumbUrl||m.dataUrl}' />`}</div><div style='margin-top:8px; display:flex; justify-content:space-between; align-items:center; gap:8px;'><div style='font-size:13px; color:#eee'>${m.title||''}</div><div class='actions'><a class='btn' href='${m.dataUrl}' download target='_blank'>Download</a></div></div>`;
+        grid.appendChild(d);
+      });
+      document.getElementById('downloadAll').addEventListener('click', async function(){
+        if (!items.length) return alert('No media to download');
+        // sequentially trigger downloads to avoid browser blocks
+        for(const m of items){
+          const a = document.createElement('a'); a.href = m.dataUrl; a.download = (m.title||m.id)+ (m.type==='video'?'.mp4':'.jpg'); document.body.appendChild(a); a.click(); a.remove(); await new Promise(r=>setTimeout(r,600)); }
+      });
+    }
+  </script>
+</body>
+</html>

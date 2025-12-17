@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | Sign Up</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+
+<div class="auth-wrapper">
+
+  <!-- LEFT IMAGE -->
+  <div class="auth-image">
+    <div class="overlay">
+      <h2>Capture Moments</h2>
+      <p>Join a creative photography community</p>
+    </div>
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="auth-form">
+    <h1 id="title">Welcome Back</h1>
+    <p id="desc">Sign in to continue</p>
+
+    <form>
+      <input type="text" id="name" placeholder="Full Name" hidden>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+
+      <select id="role" hidden>
+        <option value="">Select Role</option>
+        <option value="client">Client</option>
+        <option value="photographer">Photographer</option>
+      </select>
+
+      <button type="submit" id="submitBtn">Sign In</button>
+    </form>
+
+    <button class="google-btn">Continue with Google</button>
+
+    <span>
+      <span id="toggleText">Don’t have an account?</span>
+      <a href="#" id="toggleLink">Sign Up</a>
+    </span>
+  </div>
+
+</div>
+
+<script src="auth.js"></script>
+</body>
+</html>

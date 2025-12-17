@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAM – Photographer Portfolio</title>
+
+  <!-- TECHNOLOGIES USED
+       - HTML5 (structure)
+       - CSS3 (Flexbox, Grid, responsive layout)
+       - Google Fonts
+       - Minimal JavaScript (optional, not required here)
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #111314;
+      --text-light: #eaeaea;
+      --text-muted: #9a9a9a;
+      --accent: #1ecad3;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      padding: 25px 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1a1c1d;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 14px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+    .btn {
+      background: var(--accent);
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(30, 202, 211, 0.4);
+    }
+
+    /* Hamburger Menu */
+    .hamburger-menu {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      padding: 10px;
+      transition: color 0.3s ease;
+    }
+    .hamburger-menu:hover {
+      color: var(--accent);
+    }
+    .hamburger-menu svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* ---------------- HERO SECTION ---------------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      padding: 40px 60px;
+      gap: 60px;
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 520px;
+      filter: grayscale(100%);
+      border-radius: 10px;
+    }
+
+    .badge {
+      position: relative;
+      bottom: 40px;
+      left: 0;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .hero-text small {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .hero-text h1 {
+      font-size: 64px;
+      color: var(--accent);
+      margin: 10px 0 15px;
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    /* ---------------- LATEST SHOTS ---------------- */
+    .section {
+      padding: 40px 60px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+    }
+
+    .section-header a {
+      font-size: 13px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* CHAT ICON */
+    .chat-icon {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: #000;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+      text-decoration: none;
+    }
+
+    .chat-icon:hover {
+      transform: scale(1.1);
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+    @media (max-width: 900px) {
+      header {
+        padding: 25px 40px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 40px 30px;
+      }
+
+      .hero-text h1 {
+        font-size: 48px;
+      }
+
+      .section {
+        padding: 40px 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 20px 30px;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-dark);
+        flex-direction: column;
+        padding: 20px 30px;
+        border-bottom: 1px solid #1a1c1d;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      nav a {
+        margin: 10px 0;
+        text-align: center;
+      }
+
+      .hamburger-menu {
+        display: block;
+      }
+
+      .hero {
+        padding: 40px 20px;
+      }
+
+      .hero-text h1 {
+        font-size: 40px;
+      }
+
+      .section {
+        padding: 40px 30px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 15px 20px;
+      }
+
+      .hero {
+        padding: 30px 15px;
+      }
+
+      .hero-text h1 {
+        font-size: 32px;
+      }
+
+      .hero-text p {
+        font-size: 14px;
+      }
+
+      .section {
+        padding: 30px 20px;
+      }
+
+      .gallery img {
+        height: 200px;
+      }
+
+      .chat-icon {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+        right: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">DAM.</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="service.html">Services</a>
+      <a href="index.html" style="color: var(--accent);">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="hamburger-menu" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <a href="book.html" class="btn">Book Now</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2" alt="Portrait" />
+      <div class="badge">● Pro photographer</div>
+    </div>
+
+    <div class="hero-text">
+      <small>Hello there, Nice to meet you. I am</small>
+      <h1>DAM</h1>
+      <p>
+         I am a creative photographer focused on capturing authentic moments and
+    meaningful stories through my lens. From portraits to lifestyle and
+    event photography, I aim to create images that feel natural, expressive,
+    and timeless. Every project is an opportunity to turn real emotions into
+    lasting visuals.
+      </p>
+    </div>
+  </section>
+
+  <!-- LATEST SHOTS -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Latest shots</h2>
+      <a href="#">View all</a>
+    </div>
+
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9" />
+      <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb" />
+      <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" />
+    </div>
+  </section>
+
+  <!-- CHAT ICON -->
+  <a href="contact.html" class="chat-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </a>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const hamburgerMenu = document.querySelector('.hamburger-menu');
+      const nav = document.querySelector('nav');
+
+      hamburgerMenu.addEventListener('click', function() {
+        nav.classList.toggle('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

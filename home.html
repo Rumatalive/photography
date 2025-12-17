@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAM –  Photography</title>
+
+  <!-- TECHNOLOGIES USED
+    - HTML5
+    - CSS3 (Flexbox + Grid)
+    - Google Fonts
+    - No framework (template-only landing page)
+  -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #111314;
+      --text-light: #eaeaea;
+      --text-muted: #9a9a9a;
+      --accent: #1ecad3;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      padding: 25px 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1a1c1d;
+    }
+    /* Ensure nav displays horizontally and links keep theme colors */
+    nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    nav a, nav a:visited {
+      color: var(--text-light) !important;
+      text-decoration: none !important;
+    }
+    nav a:hover { color: var(--accent) !important; }
+    nav a { position: relative; padding-bottom: 6px; }
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.22s ease;
+    }
+    nav a:hover::after, nav a.active::after { width: 100%; }
+    nav a.active { color: var(--accent) !important; }
+    /* Dark-style cards: image fills top with bottom overlay title */
+    .work-card { display:flex; justify-content:center; }
+    .work-card .card-inner {
+      width:100%; max-width:360px; background:#0d0f10; color:var(--text-light); border-radius:14px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.5); transition:transform .28s ease;
+    }
+    .work-card:hover { transform: translateY(-6px); }
+    .work-card .card-image { width:100%; height:220px; overflow:hidden; position:relative; }
+    .work-card .card-image img { width:100%; height:100%; object-fit:cover; display:block; }
+    .work-card .image-overlay { position:absolute; left:0; right:0; bottom:0; padding:14px; background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%); color:var(--text-light); }
+    .work-card .image-overlay .overlay-title { font-size:18px; font-weight:700; margin:0; }
+    .work-card .image-overlay .overlay-cat { font-size:13px; color:var(--text-muted); margin-top:6px; }
+    .work-card .card-body { padding:14px; display:flex; gap:8px; align-items:center; justify-content:space-between; }
+    .work-card .card-desc { color:var(--text-muted); font-size:13px; margin-right:10px; flex:1; }
+    .work-card .card-actions { display:flex; gap:8px; align-items:center; }
+    .work-card .learn-btn { background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--text-light); padding:8px 12px; border-radius:999px; cursor:pointer; }
+    .icon-btn { background: transparent; border: none; color: inherit; font-size:14px; cursor: pointer; padding:6px 8px; border-radius:6px; }
+    .icon-btn:hover { background: rgba(0,0,0,0.04); }
+    .like-btn.active { background: rgba(255, 30, 30, 0.08); }
+    .rating .star { color: #d1d5db; font-size:14px; }
+    .rating .star.filled { color: #f59e0b; }
+    .download-btn { background: rgba(255,255,255,0.02); padding:8px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; }
+    .download-btn svg { width:18px; height:18px; display:block; }
+    
+    .btn {
+      background: var(--accent);
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(30, 202, 211, 0.4);
+    }
+
+    /* Hamburger Menu */
+    .hamburger-menu {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      padding: 10px;
+      transition: color 0.3s ease;
+    }
+    .hamburger-menu:hover {
+      color: var(--accent);
+    }
+    .hamburger-menu svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    nav.active {
+      display: flex;
+    }
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+      min-height: 100vh;
+      background-size: cover;
+      background-position: center;
+      animation: heroSlider 40s infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    @keyframes heroSlider {
+      0% {
+        background-image: linear-gradient(rgba(17,19,20,0.7), rgba(17,19,20,0.7)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');
+      }
+      25% {
+        background-image: linear-gradient(rgba(17,19,20,0.7), rgba(17,19,20,0.7)), url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee');
+      }
+      50% {
+        background-image: linear-gradient(rgba(17,19,20,0.7), rgba(17,19,20,0.7)), url('https://images.unsplash.com/photo-1491553895911-0055eca6402d');
+      }
+      75% {
+        background-image: linear-gradient(rgba(17,19,20,0.7), rgba(17,19,20,0.7)), url('https://images.unsplash.com/photo-1501785888041-af3ef285b470');
+      }
+      100% {
+        background-image: linear-gradient(rgba(17,19,20,0.7), rgba(17,19,20,0.7)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');
+      }
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: var(--primary-yellow);
+    }
+
+    .hero p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--light-gray);
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(30, 202, 211, 0.5);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: #000;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: #000;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* ---------- OUR WORKS ---------- */
+    .works {
+      padding: 80px 70px;
+      text-align: center;
+    }
+
+    .works h2 {
+      font-size: 32px;
+      margin-bottom: 40px;
+    }
+
+    .works h2 span {
+      color: var(--accent);
+    }
+
+    .work-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    /* Our Works section: use a blurred background layer behind cards for depth */
+    .works { position: relative; background: transparent; padding:80px 70px; }
+    .works::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=60');
+      background-size: cover;
+      background-position: center;
+      filter: blur(10px) saturate(.9);
+      transform: scale(1.06);
+      opacity: 0.32;
+      z-index: 0;
+      pointer-events: none;
+    }
+    /* subtle dark overlay on top of blurred image to keep contrast */
+    .works::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(6,8,9,0.35), rgba(6,8,9,0.45));
+      z-index: 1;
+      pointer-events: none;
+    }
+    .work-cards { position: relative; z-index: 2; }
+    .works h2 { position: relative; z-index: 2; }
+
+    
+
+    /* ---------- CHAT ICON ---------- */
+    .chat-icon {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: #000;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+      text-decoration: none;
+    }
+
+    .chat-icon:hover {
+      transform: scale(1.1);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      header {
+        padding: 25px 40px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 80px 30px;
+      }
+
+      .hero h1 {
+        font-size: 44px;
+      }
+
+      .works {
+        padding: 80px 40px;
+      }
+
+      footer {
+        padding: 60px 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 20px 30px;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-dark);
+        flex-direction: column;
+        padding: 20px 0;
+        border-bottom: 1px solid #1a1c1d;
+      }
+
+      .hamburger-menu {
+        display: block;
+      }
+
+      .hero {
+        padding: 60px 20px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .works {
+        padding: 60px 30px;
+      }
+
+      .works h2 {
+        font-size: 28px;
+      }
+
+      .work-cards {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      footer {
+        padding: 50px 30px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 15px 20px;
+      }
+
+      .hero {
+        padding: 50px 15px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .works {
+        padding: 50px 20px;
+      }
+
+      .works h2 {
+        font-size: 24px;
+      }
+
+      .work-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .work-card img {
+        height: 180px;
+      }
+
+      footer {
+        padding: 40px 20px;
+      }
+
+      .footer-grid > div {
+        text-align: center;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+
+      .chat-icon {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+        right: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">DAM.</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="service.html">Services</a>
+      <a href="index.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="hamburger-menu" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <a href="book.html" class="btn">Book Now</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Capture Your <span>Perfect Moments</span></h1>
+      <p>
+        Professional photography services in the beautiful place.
+        We specialize in weddings, travel, family portraits, and drone photography.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="index.html" class="btn-primary">View Our Portfolio</a>
+        <a href="contact.html" class="btn-secondary">Contact Us</a>
+        <a href="join.html" class="btn-secondary">Join</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR WORKS -->
+  <section class="works">
+    <h2>Our <span>Works</span></h2>
+    <div style="display:flex; gap:10px; justify-content:center; margin-bottom:18px; flex-wrap:wrap;">
+      <button class="filter-btn" data-cat="All" style="background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--text-light); padding:8px 12px; border-radius:8px;">All</button>
+      <button class="filter-btn" data-cat="Wedding">Wedding</button>
+      <button class="filter-btn" data-cat="Street">Street</button>
+      <button class="filter-btn" data-cat="Portrait">Portrait</button>
+      <button class="filter-btn" data-cat="Nature">Nature</button>
+      <button class="filter-btn" data-cat="Event">Event</button>
+    </div>
+
+    <div id="workGrid" class="work-cards"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background: #0d0f10; padding: 60px 70px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px;">
+
+      <div>
+        <h3 style="margin-bottom: 15px;">DAM</h3>
+        <p style="color: var(--text-muted); font-size: 14px; line-height: 1.7;">
+          Professional photography capturing timeless moments with creativity and passion.
+        </p>
+      </div>
+
+      <div>
+        <h4 style="margin-bottom: 15px;">Quick Links</h4>
+        <ul style="list-style: none; display:flex; flex-direction:column; gap:8px; padding:0; margin:0;">
+          <li><a href="home.html" style="color: var(--text-muted); text-decoration: none; transition: color .16s ease, transform .16s ease; display:inline-block;">Home</a></li>
+          <li><a href="service.html" style="color: var(--text-muted); text-decoration: none; transition: color .16s ease, transform .16s ease; display:inline-block;">Services</a></li>
+          <li><a href="index.html" style="color: var(--text-muted); text-decoration: none; transition: color .16s ease, transform .16s ease; display:inline-block;">Portfolio</a></li>
+          <li><a href="contact.html" style="color: var(--text-muted); text-decoration: none; transition: color .16s ease, transform .16s ease; display:inline-block;">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 style="margin-bottom: 15px;">Social Media</h4>
+        <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
+          <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener" style="color:var(--text-muted); text-decoration:none; display:flex; gap:8px; align-items:center; font-size:14px; transition: color .16s ease, transform .16s ease;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            <span>Instagram</span>
+          </a>
+
+          <a href="https://facebook.com/yourpage" target="_blank" rel="noopener" style="color:var(--text-muted); text-decoration:none; display:flex; gap:8px; align-items:center; font-size:14px; transition: color .16s ease, transform .16s ease;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M15 8h-2c-1 0-1 1-1 1v2h3l-.5 3H12v7h-3v-7H7v-3h2V9.5C9 7.5 10.2 6 13 6h2v2z" fill="currentColor"/></svg>
+            <span>Facebook</span>
+          </a>
+
+          <a href="https://twitter.com/yourhandle" target="_blank" rel="noopener" style="color:var(--text-muted); text-decoration:none; display:flex; gap:8px; align-items:center; font-size:14px; transition: color .16s ease, transform .16s ease;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M22 5.9c-.6.3-1.2.6-1.9.7.7-.4 1.2-1 1.4-1.8-.7.4-1.5.6-2.3.8C18.6 4.6 17.7 4 16.6 4c-1.6 0-2.8 1.3-2.8 2.9 0 .2 0 .5.1.7-2.3-.1-4.4-1.2-5.8-2.9-.2.4-.3.9-.3 1.4 0 1 .5 1.9 1.2 2.4-.5 0-1-.2-1.4-.4v.1c0 1.3.9 2.4 2 2.6-.4.1-.8.1-1.3.1-.3 0-.6 0-.9-.1.6 1.9 2.3 3.2 4.4 3.2-1.6 1.2-3.6 1.9-5.7 1.9-.4 0-.8 0-1.1-.1 2 1.3 4.4 2 6.9 2 8.3 0 12.9-6.9 12.9-12.9v-.6c.9-.7 1.6-1.5 2.2-2.4-.8.4-1.6.7-2.4.8z" fill="currentColor"/></svg>
+            <span>Twitter</span>
+          </a>
+
+          <a href="https://youtube.com/yourchannel" target="_blank" rel="noopener" style="color:var(--text-muted); text-decoration:none; display:flex; gap:8px; align-items:center; font-size:14px; transition: color .16s ease, transform .16s ease;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 9l6 3-6 3V9z" fill="currentColor"/></svg>
+            <span>YouTube</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="margin-bottom: 15px;">Contact</h4>
+        <p style="color: var(--text-muted); font-size: 14px;">Email: info@DAM.com</p>
+        <p style="color: var(--text-muted); font-size: 14px;">Phone: +250 000 000 000</p>
+      </div>
+
+    </div>
+
+    <p style="text-align: center; margin-top: 40px; font-size: 13px; color: var(--text-muted);">
+      © 2025 DAM Photography. All rights reserved.
+    </p>
+  </footer>
+
+  <!-- CHAT ICON -->
+  <a href="contact.html" class="chat-icon">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="currentColor"/>
+    </svg>
+  </a>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const hamburgerMenu = document.querySelector('.hamburger-menu');
+      const nav = document.querySelector('nav');
+
+      hamburgerMenu.addEventListener('click', function() {
+        nav.classList.toggle('active');
+      });
+      // Load works from localStorage (published only)
+      function loadWorks(){
+        let works = [];
+        try{ works = JSON.parse(localStorage.getItem('dm_works')||'[]'); }catch(e){ works = []; }
+        return works.filter(w=>w.published);
+      }
+
+      function renderGrid(cat='All'){
+        const grid = document.getElementById('workGrid');
+        grid.innerHTML = '';
+        const works = loadWorks();
+        const filtered = cat === 'All' ? works : works.filter(w=>w.category===cat);
+        if (!filtered.length) {
+          grid.innerHTML = '<p style="color:var(--text-muted);">No works found.</p>';
+          return;
+        }
+        filtered.forEach(w=>{
+          const card = document.createElement('div'); card.className = 'work-card';
+          const thumb = w.thumbUrl || w.dataUrl;
+          const shortDesc = (w.description||'').length > 120 ? (w.description||'').slice(0,117)+'...' : (w.description||'');
+          card.innerHTML = `
+            <div class="card-inner">
+              <div class="card-image">
+                ${w.type === 'video' ? `<video src="${w.dataUrl}" poster="${thumb}" muted playsinline loop preload="metadata"></video>` : `<img src="${thumb}" alt="${w.title}">`}
+                <div class="image-overlay">
+                  <div class="overlay-title">${w.title}</div>
+                  <div class="overlay-cat">${w.category}</div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-desc">${shortDesc}</div>
+                <div class="card-actions">
+                  <button class="icon-btn download-btn" data-id="${w.id}" title="Download" aria-label="Download">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></line>
+                    </svg>
+                  </button>
+                  <button class="icon-btn like-btn" data-id="${w.id}" title="Like" aria-label="Like">❤ <span class="like-count">${w.likes||0}</span></button>
+                  <div class="rating" data-id="${w.id}">
+                    ${generateStarsHTML(w)}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          // open lightbox on image or Learn more
+          card.querySelector('.card-image').addEventListener('click', ()=> openLightbox(w));
+          const btn = card.querySelector('.learn-btn'); if (btn) btn.addEventListener('click', ()=> openLightbox(w));
+
+          // download handler
+          const dl = card.querySelector('.download-btn'); if (dl) dl.addEventListener('click', (e)=>{ e.stopPropagation(); downloadImage(w.id); });
+          // like handler
+          const likeBtn = card.querySelector('.like-btn'); if (likeBtn) likeBtn.addEventListener('click', (e)=>{ e.stopPropagation(); toggleLike(w.id, likeBtn); });
+          // rating handlers
+          const ratingEl = card.querySelector('.rating'); if (ratingEl) {
+            ratingEl.querySelectorAll('.star').forEach(st => st.addEventListener('click', (ev)=>{ ev.stopPropagation(); const r = parseInt(st.dataset.value,10); ratePhoto(w.id, r); }));
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      function openLightbox(w){
+        const light = document.createElement('div');
+        light.style.position='fixed'; light.style.inset=0; light.style.background='rgba(0,0,0,0.8)'; light.style.display='flex'; light.style.alignItems='center'; light.style.justifyContent='center'; light.style.zIndex=1000;
+        light.innerHTML = `
+            <div style="max-width:90%; max-height:90%;">
+              ${w.type === 'video' ? `<video src="${w.dataUrl}" controls style="max-width:100%; max-height:80vh; display:block; border-radius:10px;"></video>` : `<img src="${w.dataUrl}" style="max-width:100%; max-height:80vh; display:block; border-radius:10px;" alt="${w.title}" />`}
+              <div style="color:var(--text-light); margin-top:10px; text-align:center;"><strong>${w.title}</strong><div style="color:var(--text-muted)">${w.category}</div><p style="color:var(--text-muted);">${w.description||''}</p>
+              ${w.fullVideoLink ? `<div style="margin-top:8px;"><a href="${w.fullVideoLink}" target="_blank" rel="noopener" style="color:var(--accent);">Watch full video</a></div>` : ''}
+              </div>
+              <div style="text-align:center; margin-top:8px;"><button id="closeLight" style="padding:8px 12px; border-radius:8px; background:var(--accent); color:#000; border:none;">Close</button></div>
+            </div>
+          `;
+        document.body.appendChild(light);
+        document.getElementById('closeLight').addEventListener('click', ()=> document.body.removeChild(light));
+        light.addEventListener('click', (e)=>{ if (e.target===light) document.body.removeChild(light); });
+      }
+
+      // attach filters
+      document.querySelectorAll('.filter-btn').forEach(b=> b.addEventListener('click', ()=>{ document.querySelectorAll('.filter-btn').forEach(x=>x.style.opacity=1); renderGrid(b.dataset.cat); b.style.opacity=0.8; }));
+
+      // initial render
+      renderGrid('All');
+
+      // set nav active link based on current filename
+      (function setActiveNav(){
+        try{
+          const path = window.location.pathname.split('/').pop() || 'home.html';
+          const links = document.querySelectorAll('nav a');
+          let matched = false;
+          links.forEach(a => {
+            const href = a.getAttribute('href');
+            if (!href) return;
+            if (href === path) { a.classList.add('active'); matched = true; } else { a.classList.remove('active'); }
+          });
+          if (!matched) {
+            const homeLink = document.querySelector('nav a[href="home.html"]');
+            if (homeLink) homeLink.classList.add('active');
+          }
+        }catch(e){ /* ignore */ }
+      })();
+
+      // Helper: read/write full works array (not only published)
+      function readAllWorks(){ try{ return JSON.parse(localStorage.getItem('dm_works')||'[]'); }catch(e){ return []; } }
+      function saveAllWorks(arr){ try{ localStorage.setItem('dm_works', JSON.stringify(arr)); }catch(e){ console.error('saveAllWorks', e); } }
+
+      // Download image
+      function downloadImage(id){ const all = readAllWorks(); const w = all.find(x=>x.id===id); if (!w) return alert('Image not found'); const a = document.createElement('a'); a.href = w.dataUrl || w.thumbUrl; a.download = (w.title||'photo')+'.jpg'; document.body.appendChild(a); a.click(); a.remove(); }
+
+      // Likes: toggle per browser, store likes count and local flag
+      function toggleLike(id, btnEl){ const all = readAllWorks(); const idx = all.findIndex(x=>x.id===id); if (idx===-1) return; const w = all[idx]; w.likes = w.likes||0; w.likedByLocal = !!w.likedByLocal; if (w.likedByLocal){ w.likes = Math.max(0, w.likes-1); w.likedByLocal = false; } else { w.likes = w.likes+1; w.likedByLocal = true; } saveAllWorks(all); // update UI
+        if (btnEl){ const span = btnEl.querySelector('.like-count'); if (span) span.textContent = w.likes; btnEl.classList.toggle('active', !!w.likedByLocal); }
+      }
+
+      // Rating: simple sum/count average
+      function ratePhoto(id, rating){ const all = readAllWorks(); const idx = all.findIndex(x=>x.id===id); if (idx===-1) return; const w = all[idx]; w.ratingSum = w.ratingSum||0; w.ratingCount = w.ratingCount||0; // for simplicity, allow multiple ratings from same browser
+        w.ratingSum += rating; w.ratingCount += 1; w.rating = Math.round((w.ratingSum / w.ratingCount) * 10) / 10; saveAllWorks(all); // rerender grid to update stars
+        renderGrid(document.querySelector('.filter-btn[style*="opacity: 0.8"]') ? document.querySelector('.filter-btn[style*="opacity: 0.8"]').dataset.cat : 'All');
+      }
+
+      // Generate stars HTML
+      function generateStarsHTML(w){ const avg = w && w.rating ? w.rating : 0; const out = []; for(let i=1;i<=5;i++){ const cls = (i<=Math.round(avg)) ? 'star filled' : 'star'; out.push(`<span class="star ${cls}" data-value="${i}" style="cursor:pointer; margin-right:4px;">★</span>`); } out.push(`<span style="color:var(--text-muted); font-size:12px; margin-left:6px;">${avg||0}</span>`); return out.join(''); }
+    });
+  </script>
+
+  <!-- Chat Widget (client-side 24/7) -->
+  <div id="chatWidget" aria-hidden="true">
+    <div class="chat-panel">
+      <div class="chat-header">
+        <div>
+          <strong>Support</strong>
+          <div class="chat-sub">We reply instantly — automated 24/7</div>
+        </div>
+        <button id="closeChat" aria-label="Close chat">✕</button>
+      </div>
+      <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" placeholder="Describe your question..." autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <style>
+    /* Chat widget styles */
+    #chatWidget { position: fixed; right: 20px; bottom: 92px; width: 340px; max-width: calc(100% - 40px); display:none; z-index:1200; }
+    #chatWidget[aria-hidden="false"] { display: block; }
+    .chat-panel { background:#0e1112; color:var(--text-light); border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.4); }
+    .chat-header { display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.03); }
+    .chat-sub { font-size:12px; color:var(--text-muted); }
+    .chat-messages { max-height:320px; overflow:auto; padding:12px; display:flex; flex-direction:column; gap:8px; }
+    .msg { max-width:78%; padding:10px 12px; border-radius:12px; font-size:14px; line-height:1.3; }
+    .msg.bot { background: #121416; align-self:flex-start; color:var(--text-light); }
+    .msg.user { background: #1ecad3; color:#000; align-self:flex-end; }
+    .chat-form { display:flex; gap:8px; padding:12px; border-top:1px solid rgba(255,255,255,0.03); }
+    .chat-form input { flex:1; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:#0b0d0e; color:var(--text-light); }
+    .chat-form button { background:var(--accent); color:#000; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; }
+    .chat-typing { display:inline-block; width:40px; height:8px; background:rgba(255,255,255,0.06); border-radius:8px; }
+  </style>
+
+  <script>
+    // Simple rule-based 24/7 chatbot
+    (function(){
+      const chatIcon = document.querySelector('.chat-icon');
+      const chatWidget = document.getElementById('chatWidget');
+      const closeChat = document.getElementById('closeChat');
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+      const chatMessages = document.getElementById('chatMessages');
+      const STORAGE_KEY = 'dm_chat_msgs';
+
+      function loadMsgs(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); }catch(e){ return []; } }
+      function saveMsgs(msgs){ localStorage.setItem(STORAGE_KEY, JSON.stringify(msgs)); }
+
+      function appendMsg(text, who='bot'){
+        const d = document.createElement('div'); d.className = 'msg '+who; d.textContent = text; chatMessages.appendChild(d); chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function botReply(userText){
+        const t = (userText||'').toLowerCase();
+        if (!t) return "Please type your question so I can help.";
+        if (t.includes('price') || t.includes('cost') || t.includes('charge')) return 'Pricing varies by shoot type — weddings, portraits, and events differ. Would you like our price list?';
+        if (t.includes('wedding')) return 'We offer wedding packages (basic, premium, full-day). Which package would you like details about?';
+        if (t.includes('book') || t.includes('booking') || t.includes('available')) return 'To check availability please provide your desired date and location.';
+        if (t.includes('portfolio') || t.includes('works') || t.includes('photos')) return 'You can view our portfolio on the Portfolio page. Which style are you interested in? (wedding, street, portrait, nature)';
+        if (t.includes('hello') || t.includes('hi') || t.includes('hey')) return 'Hi 👋 — I’m an assistant bot. How can I help you today?';
+        if (t.includes('contact') || t.includes('email')) return 'You can reach us at info@DAM.com or leave your message here and we will follow up.';
+        return "I'm sorry — I don't fully understand. Please rephrase or leave your contact and we'll respond via email.";
+      }
+
+      function sendUserMessage(text){
+        if (!text) return;
+        appendMsg(text, 'user');
+        const msgs = loadMsgs(); msgs.push({who:'user', text, ts:Date.now()}); saveMsgs(msgs);
+        const typing = document.createElement('div'); typing.className='msg bot'; typing.innerHTML = '<span class="chat-typing"></span>'; chatMessages.appendChild(typing); chatMessages.scrollTop = chatMessages.scrollHeight;
+        setTimeout(()=>{
+          typing.remove();
+          const r = botReply(text);
+          appendMsg(r, 'bot');
+          const msgs2 = loadMsgs(); msgs2.push({who:'bot', text:r, ts:Date.now()}); saveMsgs(msgs2);
+        }, 600 + Math.min(1200, text.length*20));
+      }
+
+      (function restore(){ const m = loadMsgs(); m.forEach(mm=> appendMsg(mm.text, mm.who)); if (!m.length){ appendMsg('Hello — welcome! I am available 24/7. How can I help?', 'bot'); saveMsgs([{who:'bot', text:'Hello — welcome! I am available 24/7. How can I help?', ts:Date.now()}]); } })();
+
+      if (chatIcon) chatIcon.addEventListener('click', function(e){ e.preventDefault(); chatWidget.setAttribute('aria-hidden','false'); chatInput.focus(); });
+      if (closeChat) closeChat.addEventListener('click', function(){ chatWidget.setAttribute('aria-hidden','true'); });
+      if (chatForm) chatForm.addEventListener('submit', function(e){ e.preventDefault(); const v = chatInput.value.trim(); if (!v) return; chatInput.value=''; sendUserMessage(v); });
+
+    })();
+  </script>
+
+</body>
+</html>

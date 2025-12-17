@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="logo">Admin</h2>
+
+    <!-- iconified nav below -->
+      <nav>
+        <a class="active" onclick="load('dashboard')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-right:8px; vertical-align:middle;"><path d="M3 13h8V3H3v10zM13 21h8V11h-8v10zM13 3v6h8V3h-8zM3 21h8v-6H3v6z" fill="currentColor"/></svg>
+          Dashboard
+        </a>
+        <a onclick="load('users')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-right:8px; vertical-align:middle;"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zM8 11c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V20h14v-3.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V20h6v-3.5C23 14.17 18.33 13 16 13z" fill="currentColor"/></svg>
+          Users
+        </a>
+        <a onclick="load('content')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-right:8px; vertical-align:middle;"><path d="M3 3h18v4H3V3zm0 7h18v11H3V10z" fill="currentColor"/></svg>
+          Content
+        </a>
+        <a onclick="load('media')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-right:8px; vertical-align:middle;"><path d="M21 5v14H3V5h18zm-2 2H5v10h14V7zM8 12l2.5 3 3-4 4.5 6H7l1-5z" fill="currentColor"/></svg>
+          Media
+        </a>
+        <a onclick="load('clients')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-right:8px; vertical-align:middle;"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" fill="currentColor"/></svg>
+          Clients
+        </a>
+        <a onclick="load('messages')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-right:8px; vertical-align:middle;"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" fill="currentColor"/></svg>
+          Messages
+        </a>
+        <a onclick="load('settings')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-right:8px; vertical-align:middle;"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.4.12-.6l-1.92-3.32c-.11-.2-.36-.28-.57-.22l-2.39.96a7.007 7.007 0 0 0-1.62-.94l-.36-2.54A.486.486 0 0 0 14.5 2h-5a.5.5 0 0 0-.49.42l-.36 2.54c-.57.24-1.1.56-1.62.94L3.52 5.95c-.2-.08-.46.02-.57.22L1.03 9.49c-.11.2-.06.46.12.6l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L1.15 16.1c-.18.14-.23.4-.12.6l1.92 3.32c.11.2.36.28.57.22l2.39-.96c.5.38 1.05.7 1.62.94l.36 2.54c.05.26.27.42.49.42h5c.22 0 .44-.16.49-.42l.36-2.54c.57-.24 1.1-.56 1.62-.94l2.39.96c.21.06.46-.02.57-.22l1.92-3.32c.11-.2.06-.46-.12-.6l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z" fill="currentColor"/></svg>
+          Settings
+        </a>
+        <a onclick="load('analytics')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-right:8px; vertical-align:middle;"><path d="M3 17h3v-7H3v7zm5 0h3V7H8v10zm5 0h3v-4h-3v4zm5 0h3v-10h-3v10z" fill="currentColor"/></svg>
+          Analytics
+        </a>
+      </nav>
+
+    <div class="profile">
+      <p>Administrator</p>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <h1 id="title">Dashboard</h1>
+      <div style="display:flex; gap:12px; align-items:center; margin-bottom:18px;">
+        <button id="uploadWorkBtn" class="upload-btn">Upload Work</button>
+        <div style="color:var(--text-muted); font-size:14px;">Manage gallery works from here</div>
+      </div>
+      <div id="content" class="grid"></div>
+
+      <!-- Upload / Edit Modal -->
+      <div id="workModal" class="modal" aria-hidden="true">
+        <div class="modal-panel">
+          <h2 id="modalTitle">Upload Work</h2>
+          <form id="workForm">
+            <label>Media (photo or short video up to 30s) <span style="font-size:12px; color:var(--text-muted);">(optional when editing)</span></label>
+            <input type="file" id="workImage" accept="image/*,video/*" />
+
+            <div id="previewWrap" style="margin:10px 0; display:none;">
+              <img id="previewImg" src="" alt="Preview" style="max-width:100%; border-radius:8px; display:none;" />
+              <video id="previewVideo" src="" controls style="max-width:100%; border-radius:8px; display:none;" preload="metadata"></video>
+            </div>
+
+            <label>Full video link (optional)</label>
+            <input type="url" id="workFullVideo" placeholder="https://example.com/full-video" />
+
+            <label>Title</label>
+            <input type="text" id="workTitle" placeholder="A short title" required />
+
+            <label>Category</label>
+            <select id="workCategory" required>
+              <option value="Wedding">Wedding</option>
+              <option value="Street">Street</option>
+              <option value="Portrait">Portrait</option>
+              <option value="Nature">Nature</option>
+              <option value="Event">Event</option>
+            </select>
+
+            <label>Or choose from Media Library</label>
+            <select id="workMediaSelect">
+              <option value="__upload__">Upload new media</option>
+            </select>
+
+            <label>Description (optional)</label>
+            <textarea id="workDesc" rows="3" placeholder="Short description (optional)"></textarea>
+
+            <label style="display:flex; gap:8px; align-items:center;">
+              <input type="checkbox" id="workPublished" /> <span>Publish now</span>
+            </label>
+
+            <div style="display:flex; gap:8px; margin-top:12px; justify-content:flex-end;">
+              <button type="button" id="cancelWork" class="btn-secondary">Cancel</button>
+              <button type="submit" id="saveWork" class="btn-primary">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+  </main>
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
